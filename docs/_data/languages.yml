@@ -10,6 +10,26 @@
 # switcher  accessible name of the language switcher, in this language
 # feed      optional: the Atom feed file in docs/ for this language
 # home.*    the labels of this language's section on the home page
+- code: pt-BR
+  name: Português (Brasil)
+  dir: ltr
+  switcher: Idioma
+  home:
+    intro: "Bem-vindo ao **Notice**, seu resumo diário de Tecnologia e IA gerado com [Horizon](https://github.com/Thysrael/Horizon) e Gemini."
+    docs: Documentação
+    digest: Resumo diário
+    subscribe: Assinar
+    empty: Ainda não há resumos publicados
+    links:
+      - title: Guia de Configuração
+        url: configuration
+        note: "Provedores de IA, fontes, filtros e variáveis de ambiente"
+      - title: Coletores de Fontes
+        url: scrapers
+        note: "Como o Horizon coleta conteúdo do GitHub, Hacker News, RSS e Reddit"
+      - title: Sistema de Pontuação
+        url: scoring
+        note: "Análise com IA e escala de relevância de 0 a 10"
 - code: zh
   name: 中文
   dir: ltr
