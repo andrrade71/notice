@@ -1,11 +1,11 @@
 {
   "ai": {
     "provider": "gemini",
-    "model": "gemini-3.6-flash",
+    "model": "gemini-3.5-flash-lite",
     "api_key_env": "GOOGLE_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 13,
+    "throttle_sec": 4.5,
     "languages": [
       "pt-BR"
     ],
@@ -57,15 +57,15 @@
       },
       {
         "type": "trending",
-        "enabled": false,
+        "enabled": true,
         "category": "github-trending",
         "profile": "tech-news"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 10,
-      "min_score": 200,
+      "fetch_top_stories": 30,
+      "min_score": 150,
       "profile": "tech-news"
     },
     "rss": [
@@ -134,7 +134,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 5,
+    "max_items": null,
     "profile_order": [
       "tech-news",
       "tech-blog"
