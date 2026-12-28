@@ -5,12 +5,12 @@
     "api_key_env": "GOOGLE_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 1,
+    "throttle_sec": 13,
     "languages": [
       "pt-BR"
     ],
-    "analysis_concurrency": 5,
-    "enrichment_concurrency": 5
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "profiles",
@@ -57,15 +57,15 @@
       },
       {
         "type": "trending",
-        "enabled": true,
+        "enabled": false,
         "category": "github-trending",
         "profile": "tech-news"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
+      "fetch_top_stories": 10,
+      "min_score": 200,
       "profile": "tech-news"
     },
     "rss": [
@@ -101,7 +101,7 @@
       }
     ],
     "reddit": {
-      "enabled": true,
+      "enabled": false,
       "subreddits": [
         {
           "subreddit": "MachineLearning",
@@ -134,7 +134,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 5,
     "profile_order": [
       "tech-news",
       "tech-blog"
