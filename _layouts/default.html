@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- assign pt_posts = site.posts | where: "lang", "pt-BR" -%}
+  {%- if pt_posts.size == 0 -%}
+    {%- assign pt_posts = site.posts -%}
+  {%- endif -%}
+  {%- if page.is_home -%}
+    {%- assign active_post = pt_posts | first -%}
+    {%- assign is_digest = true -%}
+    {%- assign page_title = site.title -%}
+  {%- elsif page.collection == "posts" or page.lang -%}
+    {%- assign active_post = page -%}
+    {%- assign is_digest = true -%}
+    {%- assign page_title = page.date | date: "%d/%m/%Y" | prepend: "Edição " | append: " · Notice" -%}
+  {%- else -%}
+    {%- assign is_digest = false -%}
+    {%- assign page_title = page.title | default: site.title | append: " · Notice" -%}
+  {%- endif -%}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316161A'/%3E%3Ccircle cx='32' cy='38' r='13' fill='%23D9481E'/%3E%3Cpath d='M12 40h40' stroke='%23F8F6F1' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 14v7M17 22l5 5M47 22l-5 5' stroke='%23F8F6F1' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="{{ '/feed.xml' | relative_url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('notice-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('js-enabled');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{{ '/assets/css/horizon.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script src="{{ '/assets/js/horizon.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body class="{% if is_digest %}page-digest{% else %}page-doc{% endif %}">
+
+  <!-- Sticky Navigation -->
+  <header class="nt-navbar" role="banner">
+    <div class="nt-navbar-inner">
+      <div class="nt-brand-group">
+        <a href="{{ '/' | relative_url }}" class="nt-brand" aria-label="Notice — Início">
+          <span class="nt-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="17" r="6" fill="currentColor" class="nt-mark-sun"/>
+              <path d="M4 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 5v3.5M7 9l2.5 2.5M21 9l-2.5 2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nt-brand-name">Notice</span>
+        </a>
+        <span class="nt-brand-pill">TECH &amp; IA</span>
+      </div>
+
+      {% if is_digest and active_post %}
+      <div class="nt-search-wrap" role="search">
+        <svg class="nt-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="9" cy="9" r="6"/>
+          <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"/>
+        </svg>
+        <input id="nt-search" class="nt-search-input" type="search" placeholder="Buscar na edição..." autocomplete="off" aria-label="Buscar notícias nesta edição">
+        <kbd class="nt-search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      {% endif %}
+
+      <div class="nt-nav-actions">
+        {% if is_digest and active_post %}
+        <button id="nt-bookmarks-toggle" class="nt-icon-btn" type="button" title="Ver itens salvos" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M5 3.5h10a1 1 0 0 1 1 1v12.5l-6-3.8-6 3.8V4.5a1 1 0 0 1 1-1z" stroke-linejoin="round"/>
+          </svg>
+          <span class="nt-btn-label">Salvos</span>
+          <span id="nt-bookmarks-count" class="nt-count-badge" hidden>0</span>
+        </button>
+
+        <button id="nt-density-toggle" class="nt-icon-btn" type="button" title="Alternar modo compacto" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h9" stroke-linecap="round"/>
+          </svg>
+          <span class="nt-btn-label">Compacto</span>
+        </button>
+        {% endif %}
+
+        <a href="{{ '/feed.xml' | relative_url }}" class="nt-icon-btn nt-icon-only" title="Feed RSS" aria-label="Feed RSS">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="5.5" cy="14.5" r="1.5" fill="currentColor" stroke="none"/>
+            <path d="M4 9.5a6.5 6.5 0 0 1 6.5 6.5M4 4.5a11.5 11.5 0 0 1 11.5 11.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+
+        <button id="nt-theme-toggle" class="nt-icon-btn nt-icon-only" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro ou escuro">
+          <svg class="nt-icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5"/>
+            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/>
+          </svg>
+          <svg class="nt-icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M16.2 12.2A6.5 6.5 0 0 1 7.8 3.8a6.5 6.5 0 1 0 8.4 8.4z" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="nt-progress-track" aria-hidden="true">
+      <div id="nt-reading-progress" class="nt-progress-bar"></div>
+    </div>
+  </header>
+
+  {% if is_digest %}
+    {% if active_post %}
+    {%- assign active_date_iso = active_post.date | date: "%Y-%m-%d" -%}
+    {%- assign active_url = active_post.url | relative_url -%}
+
+    <!-- Editorial Masthead -->
+    <section class="nt-masthead">
+      <div class="nt-container">
+        <div class="nt-masthead-meta">
+          <span class="nt-live-dot" aria-hidden="true"></span>
+          <span class="nt-kicker">EDIÇÃO DIÁRIA</span>
+          <span class="nt-sep">·</span>
+          <time id="nt-edition-date" datetime="{{ active_date_iso }}">{{ active_date_iso }}</time>
+          <span class="nt-sep">·</span>
+          <span>07:50 BRT</span>
+          {% if pt_posts.size > 1 %}
+          <span class="nt-sep">·</span>
+          <span class="nt-edition-counter">{{ pt_posts.size }} edições no arquivo</span>
+          {% endif %}
+        </div>
+
+        <div class="nt-masthead-row">
+          <div class="nt-masthead-copy">
+            <h1 class="nt-masthead-title">Briefing de Tecnologia &amp; IA</h1>
+            <p class="nt-masthead-subtitle">
+              Sinal filtrado entre lançamentos, engenharia, segurança e pesquisa — resumido automaticamente em português.
+            </p>
+          </div>
+          <div id="nt-edition-stats" class="nt-stats-grid" aria-label="Resumo da edição">
+            <div class="nt-stat">
+              <span class="nt-stat-val" data-stat="fetched">—</span>
+              <span class="nt-stat-lbl">Analisadas</span>
+            </div>
+            <div class="nt-stat nt-stat-accent">
+              <span class="nt-stat-val" data-stat="selected">—</span>
+              <span class="nt-stat-lbl">Destaques</span>
+            </div>
+            <div class="nt-stat">
+              <span class="nt-stat-val" data-stat="avg-score">—</span>
+              <span class="nt-stat-lbl">Nota média</span>
+            </div>
+            <div class="nt-stat">
+              <span class="nt-stat-val" data-stat="read-time">—</span>
+              <span class="nt-stat-lbl">Leitura</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar -->
+    <div id="nt-toolbar" class="nt-toolbar" hidden>
+      <div class="nt-container nt-toolbar-inner">
+        <div id="nt-section-tabs" class="nt-pill-group" role="tablist" aria-label="Categorias"></div>
+        <div class="nt-toolbar-right">
+          <div id="nt-source-filters" class="nt-pill-group" aria-label="Fontes"></div>
+          <div id="nt-score-filters" class="nt-pill-group" aria-label="Nota mínima">
+            <button type="button" class="nt-pill is-active" data-min-score="0">Todas</button>
+            <button type="button" class="nt-pill" data-min-score="8">8+</button>
+            <button type="button" class="nt-pill" data-min-score="9">9+ Top</button>
+          </div>
+        </div>
+      </div>
+      <div id="nt-active-filters" class="nt-container nt-active-filters" hidden></div>
+    </div>
+
+    <!-- Main Editorial Shell -->
+    <main id="content" class="nt-container nt-shell" role="main" data-edition="{{ active_date_iso }}">
+      <div class="nt-main-col">
+        <!-- Hydrated Editorial Stream -->
+        <div id="nt-app" class="nt-stream" aria-live="polite"></div>
+
+        <!-- Raw Jekyll Content (SEO + No-JS fallback + Hydration source) -->
+        <div id="nt-raw-source" class="nt-raw-fallback main-content">
+          {% if page.is_home %}
+            {{ active_post.content }}
+          {% else %}
+            {{ content }}
+          {% endif %}
+        </div>
+
+        <!-- Prev / Next Edition Navigation -->
+        {% if pt_posts.size > 1 %}
+        <nav id="nt-edition-pager" class="nt-edition-pager" aria-label="Navegação entre edições"></nav>
+        {% endif %}
+      </div>
+
+      <!-- Sticky Desktop Sidebar -->
+      <aside class="nt-sidebar" aria-label="Navegação da edição e arquivo">
+        <div class="nt-sidebar-card">
+          <div class="nt-sidebar-head">
+            <h2 class="nt-sidebar-title">Nesta edição</h2>
+            <span id="nt-read-progress-pill" class="nt-mono-mini">0/0 lidos</span>
+          </div>
+          <ol id="nt-toc-list" class="nt-toc-list"></ol>
+        </div>
+
+        <div id="nt-tags-card" class="nt-sidebar-card" hidden>
+          <div class="nt-sidebar-head">
+            <h2 class="nt-sidebar-title">Tópicos em alta</h2>
+          </div>
+          <div id="nt-top-tags" class="nt-tag-cloud"></div>
+        </div>
+
+        <div class="nt-sidebar-card">
+          <div class="nt-sidebar-head">
+            <h2 class="nt-sidebar-title">Edições anteriores</h2>
+            <span class="nt-mono-mini">{{ pt_posts.size }}</span>
+          </div>
+          <ul id="nt-archive-list" class="nt-archive-list">
+            {% for post in pt_posts limit:30 %}
+            {% assign p_date = post.date | date: "%Y-%m-%d" %}
+            {% assign p_url = post.url | relative_url %}
+            <li>
+              <a href="{{ p_url }}" class="nt-archive-link{% if p_date == active_date_iso %} is-current{% endif %}" data-iso-date="{{ p_date }}">
+                <span class="nt-archive-date">{{ p_date }}</span>
+                {% if p_date == active_date_iso %}
+                <span class="nt-archive-badge">Atual</span>
+                {% else %}
+                <span class="nt-archive-arrow" aria-hidden="true">→</span>
+                {% endif %}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Mobile Quick Drawer Trigger -->
+    <button id="nt-mobile-toc-btn" class="nt-mobile-fab" type="button" aria-label="Abrir índice e edições">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 6h12M4 10h12M4 14h8" stroke-linecap="round"/>
+      </svg>
+      <span>Índice &amp; Edições</span>
+    </button>
+
+    <div id="nt-mobile-drawer" class="nt-drawer-backdrop" hidden>
+      <div class="nt-drawer-sheet" role="dialog" aria-modal="true" aria-label="Índice e edições anteriores">
+        <div class="nt-drawer-header">
+          <span class="nt-drawer-title">Navegação rápida</span>
+          <button id="nt-drawer-close" class="nt-icon-btn nt-icon-only" type="button" aria-label="Fechar">✕</button>
+        </div>
+        <div id="nt-drawer-body" class="nt-drawer-body"></div>
+      </div>
+    </div>
+
+    <script id="nt-archive-data" type="application/json">
+      {
+        "currentDate": {{ active_date_iso | jsonify }},
+        "currentUrl": {{ active_url | jsonify }},
+        "homeUrl": {{ '/' | relative_url | jsonify }},
+        "editions": [
+          {% for post in pt_posts %}
+          {
+            "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+            "url": {{ post.url | relative_url | jsonify }},
+            "title": {{ post.title | jsonify }}
+          }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
+    </script>
+
+    {% else %}
+    <!-- Empty State (no editions yet) -->
+    <main class="nt-container nt-empty-state">
+      <div class="nt-empty-card">
+        <span class="nt-kicker">NOTICE · TECH &amp; IA</span>
+        <h1>A primeira edição está a caminho</h1>
+        <p>Os resumos diários são gerados automaticamente toda manhã às 07:50 BRT via GitHub Actions e Gemini.</p>
+        <a class="nt-primary-btn" href="https://github.com/andrrade71/notice/actions">Ver execuções no GitHub Actions ↗</a>
+      </div>
+    </main>
+    {% endif %}
+
+  {% else %}
+    <!-- Clean Documentation Layout -->
+    <main id="content" class="nt-container nt-doc-shell" role="main">
+      <div class="nt-doc-back">
+        <a href="{{ '/' | relative_url }}">← Voltar ao Briefing Diário</a>
+      </div>
+      <article class="nt-doc-article main-content">
+        {{ content }}
+      </article>
+    </main>
+  {% endif %}
+
+  <footer class="nt-footer" role="contentinfo">
+    <div class="nt-container nt-footer-inner">
+      <div class="nt-footer-brand">
+        <strong>Notice</strong> · Curadoria diária de Tecnologia &amp; IA às 07:50 BRT
+      </div>
+      <div class="nt-footer-links">
+        <a href="{{ '/' | relative_url }}">Hoje</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        <a href="https://github.com/andrrade71/notice" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">Powered by Horizon</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
