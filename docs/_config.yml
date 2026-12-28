@@ -1,8 +1,8 @@
-theme: jekyll-theme-cayman
 title: Notice — Tech & IA
-description: Resumo diário de tecnologia e IA gerado com Horizon e Gemini
-baseurl: "/notice" # the subpath of your site, e.g. /blog
-url: "https://andrrade71.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+description: Briefing diário de tecnologia e inteligência artificial com curadoria por IA
+baseurl: "/notice"
+url: "https://andrrade71.github.io"
+lang: pt-BR
 
 # Build settings
 markdown: kramdown
