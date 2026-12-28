@@ -280,6 +280,7 @@ body.nt-hydrated #nt-raw-source {
 .nt-search-wrap {
   position: relative;
   flex: 1 1 280px;
+  min-width: 0;
   max-width: 380px;
   display: flex;
   align-items: center;
@@ -296,6 +297,7 @@ body.nt-hydrated #nt-raw-source {
 
 .nt-search-input {
   width: 100%;
+  min-width: 0;
   height: 36px;
   padding: 0 34px 0 36px;
   border-radius: 9px;
@@ -748,18 +750,19 @@ body.nt-hydrated #nt-raw-source {
 /* Card Meta Header */
 .nt-story-meta {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
 .nt-story-source-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 0.8rem;
   color: var(--nt-ink-muted);
 }
@@ -829,18 +832,20 @@ body.nt-hydrated #nt-raw-source {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .nt-score-pill {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  align-items: baseline;
+  gap: 1px;
   padding: 3px 9px;
   border-radius: 999px;
   font-family: var(--nt-font-mono);
   font-size: 0.76rem;
   font-weight: 600;
   border: 1px solid transparent;
+  white-space: nowrap;
 }
 
 .nt-score-pill[data-tier="high"] {
@@ -1654,22 +1659,57 @@ body.is-compact .nt-story.has-details .nt-expand-btn {
 @media (max-width: 720px) {
   .nt-container,
   .nt-navbar-inner {
-    padding-inline: 16px;
+    padding-inline: 14px;
+  }
+
+  .nt-navbar-inner {
+    gap: 8px;
+  }
+
+  .nt-brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .nt-brand-name {
+    font-size: 1.28rem;
   }
 
   .nt-brand-pill,
   .nt-btn-label,
-  .nt-search-kbd {
+  .nt-search-kbd,
+  .nt-nav-actions a[aria-label="Feed RSS"] {
     display: none;
   }
 
+  .nt-nav-actions {
+    gap: 5px;
+  }
+
+  .nt-icon-btn {
+    height: 34px;
+    padding: 0 8px;
+  }
+
+  .nt-icon-btn.nt-icon-only {
+    width: 34px;
+  }
+
   .nt-search-wrap {
-    flex: 1 1 120px;
+    flex: 1 1 80px;
+    min-width: 0;
     max-width: none;
   }
 
   .nt-search-input {
-    padding-right: 12px;
+    height: 34px;
+    padding-left: 32px;
+    padding-right: 10px;
+    font-size: 0.84rem;
+  }
+
+  .nt-search-icon {
+    left: 10px;
   }
 
   .nt-masthead {
