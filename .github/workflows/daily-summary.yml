@@ -3,9 +3,9 @@ name: Daily Horizon Summary
 on:
   schedule:
     # GitHub scheduled workflows use UTC.
-    # 10:25 UTC = 07:25 BRT (UTC-3), giving ~25 min buffer for GitHub Actions
-    # delay and execution so the digest is ready by 07:50 BRT.
-    - cron: '25 10 * * *'
+    # 09:15 UTC = 06:15 BRT (UTC-3), avoiding busier 10:00+ UTC windows and
+    # giving ~1h35 buffer for queue delay and execution before 07:50 BRT.
+    - cron: '15 9 * * *'
   workflow_dispatch:      # Allow manual trigger
 
 jobs:
