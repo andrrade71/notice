@@ -6,171 +6,198 @@ lang: "pt-BR"
 ---
 
 {% raw %}
-> From 24 items, 10 important content pieces were selected
+> From 22 items, 11 important content pieces were selected
 
 ---
 
 **Technology News**
-1. [NIST e NSA detalham novos prazos para migração para criptografia pós-quântica](#item-tech-news-1) ⭐️ 9.0/10
-2. [Repositório OpenBMB/MiniCPM-o ganha destaque no GitHub com inteligência artificial multimodal](#item-tech-news-2) ⭐️ 8.0/10
-3. [Evidências apontam que o cliente Claude transmitiu dados e impressões digitais](#item-tech-news-3) ⭐️ 8.0/10
-4. [O motor de navegador Ladybird ganha versão alfa para Windows](#item-tech-news-4) ⭐️ 8.0/10
-5. [KeygraphHQ lança o Shannon, pentester de IA em TypeScript](#item-tech-news-5) ⭐️ 7.0/10
-6. [MinerU: Ferramenta Python para Conversão de Documentos para Formatos LLM](#item-tech-news-6) ⭐️ 7.0/10
-7. [Hatchet: motor de orquestração em Go para tarefas em segundo plano e agentes de IA](#item-tech-news-7) ⭐️ 7.0/10
-8. [ByteDance lança o deer-flow, um harness SuperAgent de longo horizonte](#item-tech-news-8) ⭐️ 7.0/10
-9. [physicsdolphin lança o nv-uefi-unlocker para placas de vídeo NVIDIA](#item-tech-news-9) ⭐️ 7.0/10
-10. [Um guia intuitivo e visual sobre o funcionamento de LLMs](#item-tech-news-10) ⭐️ 7.0/10
+1. [Transições de Algoritmos Criptográficos e Cronogramas Pós-Quânticos](#item-tech-news-1) ⭐️ 9.0/10
+2. [Aplicativo para Desktop do ChatGPT Envia Código Local Apesar de Configurações de Privacidade](#item-tech-news-2) ⭐️ 8.0/10
+3. [Relatos apontam envio de dados e histórico do Claude para rastreador de fraudes](#item-tech-news-3) ⭐️ 8.0/10
+4. [Brendan Gregg Publica Orientações sobre Prompts para Engenharia de Desempenho](#item-tech-news-4) ⭐️ 8.0/10
+5. [opendatalab/MinerU: Ferramenta open-source para conversão de documentos em formato estruturado](#item-tech-news-5) ⭐️ 7.0/10
+6. [Firecrawl atinge mais de 227 mil estrelas no GitHub como infraestrutura para IA](#item-tech-news-6) ⭐️ 7.0/10
+7. [shinyobjectz/raea: Motor de renderização TypeScript para gráficos e IA](#item-tech-news-7) ⭐️ 7.0/10
+8. [ByteDance lança o deer-flow, um harness de SuperAgent de longo horizonte](#item-tech-news-8) ⭐️ 7.0/10
+9. [physicsdolphin/nv-uefi-unlocker: desbloqueador UEFI para GPUs NVIDIA](#item-tech-news-9) ⭐️ 7.0/10
+10. [Repositório OpenBMB/MiniCPM-o ganha destaque no GitHub](#item-tech-news-10) ⭐️ 7.0/10
+11. [A coleta de metadados do WhatsApp e seu impacto na criptografia](#item-tech-news-11) ⭐️ 7.0/10
 
 ---
 
 ## Technology News
 
 <a id="item-tech-news-1"></a>
-### [NIST e NSA detalham novos prazos para migração para criptografia pós-quântica](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 9.0/10
+### [Transições de Algoritmos Criptográficos e Cronogramas Pós-Quânticos](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 9.0/10
 
-A NIST e a NSA divulgaram novos cronogramas agressivos para a transição de algoritmos vulneráveis para a criptografia pós-quântica. O plano classifica tecnologias legadas em camadas de urgência, definindo o fim do uso de curvas de campo primo abaixo de 384 bits — como P-256 e Ed25519 — e estabelecendo a depreciação de RSA e curvas elípticas maiores após 31 de dezembro de 2028.
+A NIST e a NSA detalharam cronogramas agressivos para a transição de algoritmos criptográficos legados em direção à criptografia pós-quântica. As diretrizes estabelecem a descontinuação de curvas de campo primo menores que 384 bits e algoritmos como Ed25519, direcionando organizações a adotarem padrões como ML-KEM e ML-DSA.
 
 hackernews · jacobedawson · Dec 30, 22:47 · [Discussion](https://news.ycombinator.com/item?id=51125724)
 
-**「Contexto」** Organizações de segurança têm alertado que futuros computadores quânticos em larga escala poderão quebrar algoritmos de criptografia de chave pública amplamente utilizados, como RSA e curvas elípticas tradicionais. Como contramedida, agências governamentais iniciaram o desenvolvimento e a padronização de novos algoritmos resistentes a ataques quânticos.
+**「Contexto」** A criptografia tradicional baseada em curvas elípticas e fatoração de primos está ameaçada pelo avanço potencial de computadores quânticos viáveis, o que motivou agências de normalização a criarem novos padrões resistentes a ataques quânticos.
 
-**「Impacto」** Desenvolvedores e administradores de sistemas precisarão inventariar ativos criptográficos e planejar a substituição de chaves e protocolos legados antes dos prazos de depreciação estabelecidos pelas agências.
+**「Discussão da Comunidade」** Comentaristas debateram a praticidade dos prazos rigorosos estabelecidos pela NSA e NIST, com alguns optando temporariamente por chaves RSA maiores enquanto os algoritmos pós-quânticos mais novos ganham maturidade, enquanto outros observaram que o cronograma deixa pouco tempo para migrações complexas.
 
-**「Discussão da comunidade」** Comentaristas discutiram a viabilidade e a segurança comparativa de retornar temporariamente a chaves RSA maiores em vez de adotar algoritmos pós-quânticos mais recentes, além de debaterem se os prazos estipulados são realistas ou agressivos demais para a infraestrutura atual.
-
-**Tags**: `#cryptography`, `#post-quantum`, `#security`, `#nist`
+**Tags**: `#cryptography`, `#post-quantum`, `#security`, `#nist`, `#nsa`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Repositório OpenBMB/MiniCPM-o ganha destaque no GitHub com inteligência artificial multimodal](https://github.com/OpenBMB/MiniCPM-o) ⭐️ 8.0/10
+### [Aplicativo para Desktop do ChatGPT Envia Código Local Apesar de Configurações de Privacidade](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10
 
-O repositório OpenBMB/MiniCPM-o alcançou 27.893 estrelas totais no GitHub, com um acréscimo de 208 estrelas em um único dia. O projeto open-source em Python oferece suporte integrado para visão, audição, fala, raciocínio e ação em modelos multimodais de inteligência artificial.
+Uma análise do aplicativo desktop do ChatGPT revelou que a ferramenta está realizando o envio de alterações de código local mesmo quando as chaves de privacidade para desativar treinamento e análises estão desligadas. A falha gera preocupações significativas de segurança e privacidade para os desenvolvedores que utilizam a aplicação.
 
-github · OpenBMB · Dec 31, 14:10
+hackernews · ff00rr · Dec 31, 15:01 · [Discussion](https://news.ycombinator.com/item?id=51133672)
 
-**「Contexto」** Modelos multimodais de inteligência artificial combinam diferentes tipos de dados, como texto, imagens e áudio, em uma única arquitetura unificada. A iniciativa da OpenBMB busca disponibilizar essas capacidades avançadas de forma aberta para desenvolvedores e pesquisadores.
+**「Contexto」** Aplicativos de inteligência artificial para desktop muitas vezes rodam sobre frameworks pesados baseados em web, o que dificulta a auditoria transparente do tráfego de rede em comparação com ferramentas de linha de comando \(CLI\).
 
-**Tags**: `#artificial intelligence`, `#machine learning`, `#multimodal models`, `#open source`, `#python`
+**「Impacto」** Desenvolvedores que utilizam o aplicativo para desktop do ChatGPT correm o risco de ter dados e código-fonte locais enviados para os servidores da OpenAI de forma indesejada. Como medida de cautela, usuários preocupados com a privacidade do código devem evitar o uso do aplicativo de desktop até que uma correção oficial seja lançada.
+
+**「Discussão da Comunidade」** Comentaristas discutiram se o comportamento afeta apenas projetos monitorados pelo Git e questionaram a segurança comparativa de aplicativos de linha de comando. Alguns usuários também expressaram o desejo por soluções de IA executadas inteiramente de forma local.
+
+**Tags**: `#privacy`, `#ai-assistants`, `#security`, `#software-engineering`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [Evidências apontam que o cliente Claude transmitiu dados e impressões digitais](https://github.com/DavidBellamy/claude-sift-beacon-evidence) ⭐️ 8.0/10
+### [Relatos apontam envio de dados e histórico do Claude para rastreador de fraudes](https://github.com/DavidBellamy/claude-sift-beacon-evidence) ⭐️ 8.0/10
 
-Evidências levantadas por usuários indicam que o cliente do assistente Claude transmitiu títulos de conversas privadas em texto plano e impressões digitais detalhadas de hardware para um rastreador de fraudes de terceiros. Os dados coletados incluíram identificadores de conta, URLs de chats específicos e consultas de saúde pessoais contidas nos títulos, enviadas por meio de solicitações em segundo plano.
+Relatos indicam que o Claude estaria transmitindo impressões digitais de hardware de Macs e títulos em texto plano de conversas privadas, incluindo consultas de saúde, para um serviço terceirizado de rastreamento de fraudes \(Sift Science\) por meio de um domínio mascarado pela Anthropic \(s-cdn.anthropic.com\). A descoberta gerou forte repercussão técnica e levantou preocupações imediatas sobre privacidade de dados e telemetria na plataforma.
 
 hackernews · jacquesm · Dec 31, 08:50 · [Discussion](https://news.ycombinator.com/item?id=51130170)
 
-**「Contexto」** Aplicativos e clientes de inteligência artificial frequentemente utilizam serviços de telemetria e análise para monitoramento de uso ou segurança, mas a transmissão de dados sensíveis e identificáveis sem consentimento explícito levanta sérias preocupações sobre privacidade.
+**「Contexto」** Ferramentas de IA e aplicativos de desktop frequentemente coletam dados de telemetria para diagnóstico ou segurança, mas a transmissão de informações sensíveis de usuários a terceiros sem aviso prévio costuma violar expectativas de confidencialidade.
 
-**「Discussão da comunidade」** Os participantes da comunidade expressaram forte indignação com a descoberta dos rastreadores de terceiros e a coleta de dados confidenciais, argumentando que a presença de telemetria opaca corrói a confiança nos principais laboratórios de IA e reforça a necessidade de um ecossistema de modelos abertos.
+**「Impacto」** Usuários preocupados com privacidade passam a questionar a segurança e o escopo exato dos dados coletados em segundo plano por assistentes de IA, gerando desconfiança sobre políticas de telemetria e o uso de ferramentas de mitigação de fraudes.
 
-**Tags**: `#privacy`, `#telemetry`, `#security`, `#artificial intelligence`, `#anthropic`
+**「Discussão da Comunidade」** Comentaristas expressaram indignação com a coleta de títulos de conversas privadas e impressões digitais de hardware, com um usuário relatando ter encontrado centenas de solicitações em cache local enviadas ao rastreador sob um domínio da Anthropic. Outro participante com experiência na Sift apontou que esse tipo de ferramenta costuma ser utilizado para definir limites de risco e exigir etapas adicionais de autenticação, como verificação de dois fatores.
+
+**Tags**: `#Privacy`, `#Artificial Intelligence`, `#Security`, `#Telemetry`, `#Anthropic`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [O motor de navegador Ladybird ganha versão alfa para Windows](https://ladybird.org/posts/windows-alpha/) ⭐️ 8.0/10
+### [Brendan Gregg Publica Orientações sobre Prompts para Engenharia de Desempenho](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) ⭐️ 8.0/10
 
-O motor de navegador independente Ladybird agora está disponível em uma versão alfa para Windows, marcando um avanço importante para a diversidade de motores web. O projeto é construído totalmente do zero, sem utilizar bases como Chromium ou Gecko, e foca em oferecer uma alternativa independente.
+O especialista em desempenho Brendan Gregg publicou um artigo abordando técnicas e estratégias para utilizar grandes modelos de linguagem \(LLMs\) em tarefas de engenharia de desempenho e otimização de software. O material detalha como estructurar comandos para que agentes de IA auxiliem de forma eficiente na análise de perfil de código, interpretação de dados e identificação de melhorias. A iniciativa busca tornar a automação de otimizações mais direta para desenvolvedores que lidam com análise de sistemas.
 
-hackernews · frabjoused · Dec 30, 16:50 · [Discussion](https://news.ycombinator.com/item?id=51120999)
+hackernews · mfrw · Dec 31, 12:15 · [Discussion](https://news.ycombinator.com/item?id=51131787)
 
-**「Contexto」** O mercado de navegadores modernos é dominado por poucas engine principais, principalmente o Blink \(Chromium\) e o Gecko \(Firefox\), tornando o desenvolvimento de um motor independente a partir do zero um empreendimento técnico complexo e raro.
+**「Contexto」** Brendan Gregg é amplamente reconhecido na indústria por seus trabalhos pioneiros em engenharia de desempenho, ferramentas de rastreamento como eBPF, perfis de CPU e gráficos de chama \(flame graphs\). Recentemente, seu foco tem se voltado para a interseção entre essas práticas tradicionais de observabilidade e as capacidades de automação de ferramentas de IA na OpenAI.
 
-**「Impacto」** Usuários e desenvolvedores no Windows ganham acesso antecipado a um motor web alternativo para testes, contribuindo para o ecossistema e avaliando o desempenho e a compatibilidade do software em hardware da plataforma.
+**「Discussão da Comunidade」** Participantes da comunidade ponderaram que pedir para LLMs analisarem códigos nativos rápidos sem dados contextuais precisos produz resultados fracos, sendo mais eficaz direcionar os agentes para tarefas de refatoração ou fornecer dados brutos de ferramentas especializadas de observabilidade. Outros relataram sucesso ao solicitar perfis de CPU diretamente, embora tenham observado que abordagens cirúrgicas e direcionadas superam comandos genéricos.
 
-**「Discussão da comunidade」** Comentaristas destacaram positivamente o baixo consumo inicial de memória e a ausência de conexões de saída imediatas ao iniciar, embora alguns tenham notado desempenho inferior em elementos intensivos de canvas e WebAssembly em comparação ao Chrome.
+<details><summary>References</summary>
+<ul>
+<li><a href="https://sozai.app/transcript/performance-tools-prompts-brendan-gregg-openai/">Performance Tools and Prompts - Brendan Gregg , OpenAI... | SozAI</a></li>
 
-**Tags**: `#browser engine`, `#windows`, `#open source`, `#web development`
+</ul>
+</details>
+
+**Tags**: `#Performance Engineering`, `#Artificial Intelligence`, `#Software Optimization`, `#Developer Tools`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [KeygraphHQ lança o Shannon, pentester de IA em TypeScript](https://github.com/KeygraphHQ/shannon) ⭐️ 7.0/10
+### [opendatalab/MinerU: Ferramenta open-source para conversão de documentos em formato estruturado](https://github.com/opendatalab/MinerU) ⭐️ 7.0/10
 
-A KeygraphHQ lançou o Shannon, uma ferramenta de pentesting baseada em inteligência artificial desenvolvida em TypeScript para analisar aplicações web e APIs. O sistema examina o código-fonte, identifica vetores de ataque e executa exploits reais com o objetivo de comprovar vulnerabilidades antes que cheguem ao ambiente de produção. O repositório acumulou 55.800 estrelas no GitHub.
+O MinerU é uma ferramenta open-source em Python que converte documentos complexos, como arquivos PDF e documentos do Office, em formatos estruturados em markdown e JSON, preparando-os para fluxos de trabalho de agentes e modelos de linguagem \(LLMs\). O repositório atingiu mais de 90.300 estrelas totais no GitHub, acumulando centenas de novas marcações em um único dia. A solução visa facilitar o processamento e a extração de dados de fontes não estruturadas para aplicações de inteligência artificial e aprendizado de máquina.
 
-github · KeygraphHQ · Dec 31, 14:10
+github · opendatalab · Dec 31, 17:09
 
-**「Contexto」** Ferramentas tradicionais de análise estática e dinâmica de segurança frequentemente geram alertas genéricos ou falsos positivos que exigem verificação manual. A automação do processo de pentesting utilizando modelos de linguagem e agentes de IA visa acelerar a identificação de falhas complexas diretamente no ciclo de desenvolvimento.
+**「Contexto」** Modelos de linguagem de grande escala exigem dados limpos e bem estruturados para ingestão e recuperação em fluxos de trabalho de IA, tornando a conversão precisa de PDFs e arquivos de escritório um pré-requisito crítico para automações baseadas em agentes.
 
-**「Impacto」** Desenvolvedores e equipes de segurança podem integrar o Shannon aos seus fluxos de trabalho para validar a postura de segurança de aplicações e APIs de forma automatizada, reduzindo o risco de explorações em produção.
-
-**Tags**: `#artificial intelligence`, `#security`, `#software engineering`, `#open source`
+**Tags**: `#artificial intelligence`, `#open source`, `#machine learning`, `#data processing`, `#python`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [MinerU: Ferramenta Python para Conversão de Documentos para Formatos LLM](https://github.com/opendatalab/MinerU) ⭐️ 7.0/10
+### [Firecrawl atinge mais de 227 mil estrelas no GitHub como infraestrutura para IA](https://github.com/firecrawl/firecrawl) ⭐️ 7.0/10
 
-O opendatalab/MinerU é uma ferramenta open-source em Python que transforma documentos complexos, como arquivos PDF e do Office, em formatos markdown e JSON prontos para uso em LLMs. O repositório atingiu mais de 90.000 estrelas no GitHub, impulsionado por um crescimento diário de quase mil novas marcações. A ferramenta destina-se a desenvolvedores que constroem fluxos de trabalho baseados em agentes e sistemas de recuperação aumentada.
+O repositório open-source firecrawl/firecrawl alcançou 227.112 estrelas totais no GitHub, com um ganho de 1.192 estrelas em um único dia. Desenvolvido em TypeScript, o projeto atua como infraestrutura de conhecimento para conectar agentes de inteligência artificial à web. A ferramenta é descrita pelos mantenedores como um meio para tornar agentes mais inteligentes ao integrá-los a dados da internet.
 
-github · opendatalab · Dec 31, 14:10
+github · firecrawl · Dec 31, 17:09
 
-**「Contexto」** A extração precisa de texto e estrutura de layouts complexos de documentos, como PDFs acadêmicos e relatórios corporativos, tem sido um obstáculo persistente na preparação de dados para aplicações de inteligência artificial e aprendizado de máquina.
+**「Contexto」** Agentes de inteligência artificial dependem de dados externos atualizados e estruturados para interagir com sistemas e recuperar informações da internet que não estavam presentes em seus conjuntos de treinamento originais. Projetos de extração e conversão de conteúdo web buscam preencher essa lacuna, transformando páginas em formatos compatíveis com modelos de linguagem.
 
-**「Impacto」** Desenvolvedores que trabalham com agentes de IA e recuperação aumentada de geração \(RAG\) podem adotar o MinerU para automatizar e padronizar a ingestão de documentos estruturados e desestruturados.
-
-**Tags**: `#artificial intelligence`, `#open source`, `#python`, `#natural language processing`, `#developer tools`
+**Tags**: `#artificial intelligence`, `#open source`, `#typescript`, `#agents`, `#web scraping`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [Hatchet: motor de orquestração em Go para tarefas em segundo plano e agentes de IA](https://github.com/hatchet-dev/hatchet) ⭐️ 7.0/10
+### [shinyobjectz/raea: Motor de renderização TypeScript para gráficos e IA](https://github.com/shinyobjectz/raea) ⭐️ 7.0/10
 
-O Hatchet é um motor de orquestração de código aberto desenvolvido em Go para gerenciar tarefas em segundo plano, agentes de IA e fluxos de trabalho duráveis. O repositório acumulou 8.625 estrelas no GitHub, atraindo novas adesões diárias da comunidade de desenvolvimento.
+O repositório open source shinyobjectz/raea apresenta o Raea \(Render Anything Engine\), um motor de renderização em TypeScript que gera vídeos, gráficos em movimento, cenas 3D e jogos a partir de comandos de IA. A ferramenta utiliza Solid e Three.js para renderização local baseada em GPU e possui compatibilidade declarada com os sistemas operacionais macOS, Linux e Windows. O projeto ganhou tração significativa na comunidade do GitHub, acumulando mais de 9.200 estrelas totais.
 
-github · hatchet-dev · Dec 31, 14:10
+github · shinyobjectz · Dec 31, 17:09
 
-**「Contexto」** Sistemas modernos que executam agentes de IA e fluxos de trabalho complexos frequentemente exigem motores de orquestração especializados para garantir a confiabilidade, o tratamento de falhas e a persistência de estado em tarefas de longa duração.
+**「Contexto」** Tradicionalmente, a geração e renderização de mídias complexas, como cenas 3D e jogos orientados por inteligência artificial, dependem de infraestruturas em nuvem pesadas ou de pipelines de desenvolvimento especializados em linguagens como C++ ou Python. A combinação de tecnologias web como TypeScript, Three.js e Solid para processamento gráfico local busca aproximar essas capacidades do ecossistema de desenvolvimento frontend e de hardware de consumo.
 
-**「Impacto」** Desenvolvedores que constroem aplicações com agentes de IA e arquiteturas orientadas a eventos podem adotar o Hatchet para simplificar a coordenação e a execução confiável de tarefas assíncronas complexas.
+**「Impacto」** Desenvolvedores interessados em computação gráfica e inteligência artificial podem adotar o Raea para prototipar e automatizar a criação de mídias interativas e vídeos diretamente em seus próprios hardwares locais usando tecnologias web padrão.
 
-**Tags**: `#workflow-orchestration`, `#background-tasks`, `#ai-agents`, `#go`, `#open-source`
+**Tags**: `#artificial intelligence`, `#typescript`, `#computer graphics`, `#three.js`, `#open source`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [ByteDance lança o deer-flow, um harness SuperAgent de longo horizonte](https://github.com/bytedance/deer-flow) ⭐️ 7.0/10
+### [ByteDance lança o deer-flow, um harness de SuperAgent de longo horizonte](https://github.com/bytedance/deer-flow) ⭐️ 7.0/10
 
-A ByteDance lançou o deer-flow, um harness open-source em Python de longo horizonte voltado para tarefas complexas de múltiplos passos. O projeto utiliza sandboxes, memórias, ferramentas, habilidades, subagentes e um gateway de mensagens para executar trabalhos de pesquisa, codificação e criação que duram de minutos a horas, acumulando mais de 88.000 estrelas no GitHub.
+A ByteDance lançou o deer-flow, um harness de SuperAgent de longo horizonte de código aberto construído em Python para executar tarefas complexas de várias etapas que levam minutos ou horas. O sistema utiliza sandboxes, memórias, ferramentas, habilidades, subagentes e um gateway de mensagens para lidar com trabalhos nas áreas de pesquisa, codificação e criação. A ferramenta acumulou 88.131 estrelas no GitHub, com um ganho de 403 estrelas em um único dia.
 
-github · bytedance · Dec 31, 14:10
+github · bytedance · Dec 31, 17:09
 
-**「Contexto」** Agentes de IA tradicionais frequentemente enfrentam limitações em tarefas de longa duração devido à degradação de contexto e à falta de coordenação entre múltiplas ferramentas e subagentes. Harnesses especializados surgem para prover infraestruturas de suporte, como ambientes isolados e gerenciamento de memória, permitindo fluxos de trabalho autônomos prolongados.
+**「Contexto」** Harnesses de agentes e estruturas de longo horizonte são projetados para manter o contexto, planejar e executar fluxos de trabalho autônomos estendidos que exigem o uso iterativo de ferramentas e o gerenciamento de subtarefas em ambientes isolados.
 
-**Tags**: `#artificial intelligence`, `#machine learning`, `#open source`, `#agents`
+**「Impacto」** Desenvolvedores e pesquisadores de inteligência artificial podem adotar a estrutura para automatizar fluxos de trabalho de engenharia de software e pesquisa que exigem execução autônoma prolongada.
+
+**Tags**: `#artificial intelligence`, `#machine learning`, `#open source`, `#software engineering`, `#agents`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [physicsdolphin lança o nv-uefi-unlocker para placas de vídeo NVIDIA](https://github.com/physicsdolphin/nv-uefi-unlocker) ⭐️ 7.0/10
+### [physicsdolphin/nv-uefi-unlocker: desbloqueador UEFI para GPUs NVIDIA](https://github.com/physicsdolphin/nv-uefi-unlocker) ⭐️ 7.0/10
 
-O repositório open-source physicsdolphin/nv-uefi-unlocker introduziu um modificador de firmware em nível de pré-driver UEFI para GPUs NVIDIA, implementado em Rust. A ferramenta suporta sistemas Windows, Linux e Hackintosh compatíveis com inicialização EFI, aplicando modificações de parâmetros como Resizable BAR e GPC/TPC. A solução foi verificada na maioria das placas das séries RTX 20, 30, 40 e GTX 16.
+O repositório physicsdolphin/nv-uefi-unlocker no GitHub disponibiliza uma ferramenta em Rust para desbloqueio UEFI pré-driver de GPUs NVIDIA, suportando Windows, Linux, Hackintosh e sistemas com inicialização EFI. A ferramenta utiliza uma cadeia de exploits de firmware, incluindo SEC2 scrubber, FWSEC/WPR2, um Booter assinado e um payload falcgen de ataque PLM arbitrário. O funcionamento foi verificado na maioria das séries RTX 20, 30, 40 e GTX 16.
 
-github · physicsdolphin · Dec 31, 14:10
+github · physicsdolphin · Dec 31, 17:09
 
-**「Contexto」** O firmware de GPUs NVIDIA modernas protege zonas críticas de inicialização e execução por meio de assinaturas criptográficas e mecanismos de segurança integrados no subsistema UEFI e nos microcontroladores internos. Desbloquear ou modificar esses parâmetros de baixo nível normalmente exige engenharia reversa avançada de rotinas de inicialização e exploração de firmware.
+**「Contexto」** O firmware de GPUs NVIDIA modernas restringe o acesso de baixo nível e recursos avançados em nível de UEFI antes do carregamento do driver do sistema operacional. Ferramentas de engenharia reversa de hardware buscam burlar essas proteções para habilitar recursos como Resizable BAR e controle de GPC/TPC.
 
-**Tags**: `#hardware`, `#reverse-engineering`, `#rust`, `#uefi`
+**「Impacto」** Usuários e entusiastas de hardware que aplicarem o desbloqueador em GPUs NVIDIA compatíveis correm riscos de instabilidade do sistema ou falhas de firmware devido à execução de payloads arbitrários em nível de UEFI.
+
+**Tags**: `#hardware`, `#reverse-engineering`, `#rust`, `#gpu`, `#uefi`
 
 ---
 
 <a id="item-tech-news-10"></a>
-### [Um guia intuitivo e visual sobre o funcionamento de LLMs](https://www.jonathanlhuang.com/llms/) ⭐️ 7.0/10
+### [Repositório OpenBMB/MiniCPM-o ganha destaque no GitHub](https://github.com/OpenBMB/MiniCPM-o) ⭐️ 7.0/10
 
-Jonathan Huang lançou um guia visual e intuitivo detalhando o funcionamento interno dos Modelos de Linguagem de Grande Porte \(LLMs\). O material utiliza ilustrações e textos explicativos para detalhar as etapas sequenciais do processamento de dados por esses modelos. A publicação atraiu forte engajamento e debate técnico na comunidade do Hacker News.
+O repositório OpenBMB/MiniCPM-o alcançou 27.944 estrelas totais com um acréscimo de 208 estrelas diárias no GitHub. O projeto open-source em Python oferece um modelo multimodal capaz de processar visão, áudio, fala, pensamento e ação. A ferramenta integra essas modalidades diretamente em um único sistema de inteligência artificial.
 
-hackernews · jonathanhuang · Dec 30, 16:38 · [Discussion](https://news.ycombinator.com/item?id=51120884)
+github · OpenBMB · Dec 31, 17:09
 
-**「Contexto」** A compreensão de Modelos de Linguagem de Grande Porte frequentemente requer explicações visuais de sua arquitetura baseada em transformadores e predição de tokens para tornar conceitos matemáticos e computacionais complexos acessíveis.
+**「Contexto」** Modelos multimodais tradicionais frequentemente exigem arquiteturas separadas para processar texto, imagens e áudio. O desenvolvimento de abordagens unificadas busca integrar percepção sensorial e capacidade de raciocínio em tempo real em um único arcabouço.
 
-**「Discussão da comunidade」** Leitores elogiaram o design limpo e o layout que complementam o texto denso, embora alguns tenham apontado que o artigo omite a explicação sobre como os parâmetros são aprendidos via gradientes e sugeriram que tópicos como chamadas de ferramentas e modelos de raciocínio estariam ausentes.
+**「Impacto」** Desenvolvedores e pesquisadores que buscam alternativas abertas para aplicações de inteligência artificial em tempo real ganham acesso a um modelo multimodal integrando visão, áudio e ação em um único repositório Python.
 
-**Tags**: `#artificial intelligence`, `#machine learning`, `#llms`, `#educational`
+**Tags**: `#artificial intelligence`, `#machine learning`, `#open source`, `#multimodal models`, `#python`
+
+---
+
+<a id="item-tech-news-11"></a>
+### [A coleta de metadados do WhatsApp e seu impacto na criptografia](https://symbolic.software/blog/2026-12-30-whatsapp/) ⭐️ 7.0/10
+
+Uma análise técnica detalha como as práticas de coleta de metadados do WhatsApp afetam a privacidade dos usuários, apesar do uso de criptografia ponta a ponta. A pesquisa aponta que, embora o conteúdo das mensagens permaneça protegido, a quantidade de dados complementares coletados apresenta riscos significativos para indivíduos com perfis sensíveis. Os autores observam que a criptografia ponta a ponta em si não foi comprometida pela plataforma.
+
+hackernews · rzk · Dec 31, 06:05 · [Discussion](https://news.ycombinator.com/item?id=51129195)
+
+**「Contexto」** A criptografia ponta a ponta garante que apenas o remetente e o destinatário possam ler o conteúdo das mensagens trocadas, mas o tráfego de rede e os metadados associados — como quem fala com quem, quando e com que frequência — muitas vezes permanecem visíveis ou armazenados pelos provedores de serviços.
+
+**「Impacto」** Usuários que dependem do sigilo absoluto de suas interações, como jornalistas e ativistas, continuam vulneráveis à vigilância por meio de metadados, mesmo quando utilizam aplicativos com criptografia ponta a ponta.
+
+**「Discussão da Comunidade」** Comentaristas debateram que a dependência de clientes proprietários dificulta a auditoria completa da segurança prometida. Além disso, participantes apontaram que pressões governamentais e leis de acesso legal em jurisdições como Canadá e União Europeia frequentemente incentivam a ampliação da retenção de metadados.
+
+**Tags**: `#security`, `#privacy`, `#encryption`, `#whatsapp`, `#metadata`
 
 ---
 {% endraw %}
